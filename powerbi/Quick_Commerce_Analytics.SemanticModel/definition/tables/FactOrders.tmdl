@@ -1,0 +1,252 @@
+table FactOrders
+	lineageTag: a922759c-114d-5e42-9d73-0ae59e4407d7
+
+	column order_id
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: order_id
+	column customer_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_id
+	column city
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: city
+	column store_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: store_id
+	column order_channel
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_channel
+	column order_datetime
+		dataType: dateTime
+		formatString: General Date
+		summarizeBy: none
+		sourceColumn: order_datetime
+	column order_date
+		dataType: dateTime
+		formatString: Short Date
+		isHidden
+		summarizeBy: none
+		sourceColumn: order_date
+	column order_time
+		dataType: dateTime
+		formatString: Long Time
+		summarizeBy: none
+		sourceColumn: order_time
+	column order_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_status
+	column total_quantity
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: total_quantity
+	column order_basket_size
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: order_basket_size
+	column gross_amount
+		dataType: decimal
+		formatString: "₹"#,0.00
+		summarizeBy: none
+		sourceColumn: gross_amount
+	column discount_amount
+		dataType: decimal
+		formatString: "₹"#,0.00
+		summarizeBy: none
+		sourceColumn: discount_amount
+	column net_merchandise_sales
+		dataType: decimal
+		formatString: "₹"#,0.00
+		summarizeBy: none
+		sourceColumn: net_merchandise_sales
+	column delivery_fee
+		dataType: decimal
+		formatString: "₹"#,0.00
+		summarizeBy: none
+		sourceColumn: delivery_fee
+	column surge_fee
+		dataType: decimal
+		formatString: "₹"#,0.00
+		summarizeBy: none
+		sourceColumn: surge_fee
+	column packaging_fee
+		dataType: decimal
+		formatString: "₹"#,0.00
+		summarizeBy: none
+		sourceColumn: packaging_fee
+	column tax_amount
+		dataType: decimal
+		formatString: "₹"#,0.00
+		summarizeBy: none
+		sourceColumn: tax_amount
+	column total_amount
+		dataType: decimal
+		formatString: "₹"#,0.00
+		summarizeBy: none
+		sourceColumn: total_amount
+	column customer_rating
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: customer_rating
+	column payment_method
+		dataType: string
+		summarizeBy: none
+		sourceColumn: payment_method
+	column payment_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: payment_status
+	column payment_amount
+		dataType: decimal
+		formatString: "₹"#,0.00
+		summarizeBy: none
+		sourceColumn: payment_amount
+	column delivery_partner_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: delivery_partner_id
+	column delivery_distance_km
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: delivery_distance_km
+	column delivery_minutes
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: delivery_minutes
+	column promised_delivery_minutes
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: promised_delivery_minutes
+	column delay_minutes
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: delay_minutes
+	column delivery_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: delivery_status
+	column delivery_rating
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: delivery_rating
+	column order_hour
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: order_hour
+	column discount_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: discount_id
+	column order_day
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: order_day
+	column order_month
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: order_month
+	column order_month_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_month_name
+	column order_day_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_day_name
+	column is_weekend
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: is_weekend
+	column discount_pct
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: discount_pct
+	column is_delivered
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: is_delivered
+	column is_discounted
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: is_discounted
+	column is_delayed
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: is_delayed
+	partition FactOrders = m
+		mode: import
+		source =
+			let
+			    Source = Sql.Database("localhost", "QuickCommerceDB"),
+			    dbo_vw_FactOrders = Source{[Schema="dbo", Item="vw_FactOrders"]}[Data],
+			    RemovedRedundant = Table.RemoveColumns(dbo_vw_FactOrders, {"customer_segment", "coupon_code"}),
+			    TypedTable = Table.TransformColumnTypes(RemovedRedundant, {
+			        {"order_id", type text},
+			        {"customer_id", type text},
+			        {"city", type text},
+			        {"store_id", type text},
+			        {"order_channel", type text},
+			        {"order_datetime", type datetime},
+			        {"order_date", type date},
+			        {"order_time", type time},
+			        {"order_status", type text},
+			        {"total_quantity", Int64.Type},
+			        {"order_basket_size", Int64.Type},
+			        {"gross_amount", Currency.Type},
+			        {"discount_amount", Currency.Type},
+			        {"net_merchandise_sales", Currency.Type},
+			        {"delivery_fee", Currency.Type},
+			        {"surge_fee", Currency.Type},
+			        {"packaging_fee", Currency.Type},
+			        {"tax_amount", Currency.Type},
+			        {"total_amount", Currency.Type},
+			        {"customer_rating", type number},
+			        {"payment_method", type text},
+			        {"payment_status", type text},
+			        {"payment_amount", Currency.Type},
+			        {"delivery_partner_id", type text},
+			        {"delivery_distance_km", type number},
+			        {"delivery_minutes", Int64.Type},
+			        {"promised_delivery_minutes", Int64.Type},
+			        {"delay_minutes", Int64.Type},
+			        {"delivery_status", type text},
+			        {"delivery_rating", type number},
+			        {"order_hour", Int64.Type},
+			        {"discount_id", type text},
+			        {"order_day", Int64.Type},
+			        {"order_month", Int64.Type},
+			        {"order_month_name", type text},
+			        {"order_day_name", type text},
+			        {"is_weekend", Int64.Type},
+			        {"discount_pct", type number},
+			        {"is_delivered", Int64.Type},
+			        {"is_discounted", Int64.Type},
+			        {"is_delayed", Int64.Type}
+			    })
+			in
+			    TypedTable

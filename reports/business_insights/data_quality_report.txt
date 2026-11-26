@@ -1,0 +1,46 @@
+========================================================================
+QUICK COMMERCE RAW DATASET — DATA QUALITY & CLEANING REPORT
+========================================================================
+Source File            : quick_commerce_analytics_50000_rows.csv
+Initial Row Count      : 50,000
+Final Cleaned Row Count: 50,000
+Column Count           : 36
+Date Coverage          : 2026-01-01 to 2026-10-31
+
+1. DUPLICATE CHECK
+   - Exact duplicate rows removed : 0
+   - Duplicate order_id removed   : 0
+
+2. MISSING VALUE ANALYSIS (Legitimate Nulls Retained)
+   - customer_rating       : 11,510 nulls (23.02%)
+   - delivery_rating       : 11,510 nulls (23.02%)
+
+3. DATA TYPE & NUMERICAL VALIDATION
+   - Invalid order_date values    : 0
+   - Invalid order_time values    : 0
+   - Quantity <= 0                : 0
+   - Price/Cost/MRP <= 0          : 0
+   - Selling price > MRP          : 0
+   - Negative fees/discounts      : 0
+
+4. FINANCIAL RECONCILIATION AUDIT
+   - Formula: total_amount == qty*(unit_selling_price - discount_amount) + delivery + surge + packaging + tax
+   - Rows with diff > 0.02        : 0
+   - Max absolute difference      : 0.0000
+
+5. OUTLIER INVESTIGATION (1.5 * IQR Rule — Valid Transactions Retained)
+  - quantity                  : Q1=1.00, Q3=2.00, IQR=1.00, bounds=[-0.50, 3.50], outliers=2,203 (4.41%) [retained]
+  - unit_selling_price        : Q1=38.00, Q3=138.00, IQR=100.00, bounds=[-112.00, 288.00], outliers=2,641 (5.28%) [retained]
+  - discount_amount           : Q1=0.00, Q3=6.75, IQR=6.75, bounds=[-10.12, 16.88], outliers=5,345 (10.69%) [retained]
+  - total_amount              : Q1=86.20, Q3=225.20, IQR=139.00, bounds=[-122.30, 433.70], outliers=2,712 (5.42%) [retained]
+  - delivery_distance_km      : Q1=1.60, Q3=3.38, IQR=1.78, bounds=[-1.07, 6.05], outliers=1,423 (2.85%) [retained]
+  - actual_delivery_minutes   : Q1=12.00, Q3=19.00, IQR=7.00, bounds=[1.50, 29.50], outliers=262 (0.52%) [retained]
+
+6. ENTITY CARDINALITY SUMMARY
+   - Unique order_id              : 50,000
+   - Unique customer_id           : 12,265
+   - Unique product_id            : 50
+   - Unique coupon_code           : 6 ['FESTIVE20', 'NONE', 'QUICK10', 'SAVE15', 'SUPER25', 'WELCOME50']
+   - Unique city                  : 8 ['Ahmedabad', 'Bengaluru', 'Chennai', 'Delhi NCR', 'Hyderabad', 'Kolkata', 'Mumbai', 'Pune']
+   - Unique store_id              : 240
+========================================================================

@@ -1,0 +1,166 @@
+table _Measures
+	lineageTag: 6e0383f0-7b38-506c-8b78-81282d7521eb
+
+	measure 'Total Revenue' = CALCULATE(SUM(FactOrderItems[net_sales]), FactOrderItems[order_status] = "Delivered")
+		formatString: "₹"#,0.00
+		displayFolder: Sales
+		lineageTag: aa84085a-d1f0-5098-b713-ea0cf970706a
+
+	measure 'Total Orders' = DISTINCTCOUNT(FactOrders[order_id])
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: a002a133-ffdc-5a39-af3e-45ae4b37b1db
+
+	measure 'Total Customers' = DISTINCTCOUNT(DimCustomers[customer_id])
+		formatString: #,0
+		displayFolder: Customer
+		lineageTag: eb9c80d2-d293-50c2-a023-ad32a221be55
+
+	measure 'Delivered Orders' = CALCULATE(DISTINCTCOUNT(FactOrders[order_id]), FactOrders[order_status] = "Delivered")
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 6658371a-5a48-5fe4-b0fe-b1079e01c56a
+
+	measure 'Cancelled Orders' = CALCULATE(DISTINCTCOUNT(FactOrders[order_id]), FactOrders[order_status] = "Cancelled")
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 3cf7abb7-0b2e-58f5-bad4-15877d29d6ec
+
+	measure 'Returned Orders' = CALCULATE(DISTINCTCOUNT(FactOrders[order_id]), FactOrders[order_status] = "Returned") + 0
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: bc2991af-762b-5d28-8e23-dd7bad07e1dd
+
+	measure 'Average Order Value' = DIVIDE([Total Revenue], [Delivered Orders], 0)
+		formatString: "₹"#,0.00
+		displayFolder: Sales
+		lineageTag: 31dff816-f109-5e4c-90b2-40e02f6b59aa
+
+	measure 'Total Quantity Sold' = CALCULATE(SUM(FactOrderItems[quantity]), FactOrderItems[order_status] = "Delivered")
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 89bb1716-0c57-583b-98fd-71b6a79058b8
+
+	measure 'Total Profit' = CALCULATE(SUM(FactOrderItems[profit]), FactOrderItems[order_status] = "Delivered")
+		formatString: "₹"#,0.00
+		displayFolder: Profitability
+		lineageTag: 52665d42-6109-575d-8811-ef851b8ef080
+
+	measure 'Total Cost' = CALCULATE(SUM(FactOrderItems[cost_amount]), FactOrderItems[order_status] = "Delivered")
+		formatString: "₹"#,0.00
+		displayFolder: Profitability
+		lineageTag: fec5c9b6-adcd-5dc3-9e0b-905a67fee44d
+
+	measure 'Profit Margin %' = DIVIDE([Total Profit], [Total Revenue], 0)
+		formatString: 0.00%
+		displayFolder: Profitability
+		lineageTag: e7024b44-06ba-5c8f-8ae7-3a4bbfe7f5fa
+
+	measure 'Average Profit per Order' = DIVIDE([Total Profit], [Delivered Orders], 0)
+		formatString: "₹"#,0.00
+		displayFolder: Profitability
+		lineageTag: 89416127-7a7e-5320-8850-e21dd03871a7
+
+	measure 'Total Discount' = CALCULATE(SUM(FactOrderItems[discount_allocated]), FactOrderItems[order_status] = "Delivered")
+		formatString: "₹"#,0.00
+		displayFolder: Discounts
+		lineageTag: 2eaef4a6-7e45-5703-b4c9-5b57891e9f83
+
+	measure 'Gross Merchandise Sales' = CALCULATE(SUM(FactOrderItems[gross_sales]), FactOrderItems[order_status] = "Delivered")
+		formatString: "₹"#,0.00
+		displayFolder: Discounts
+		lineageTag: 57f1713b-2fd0-5e96-a72c-e703bc5a2155
+
+	measure 'Discount Percentage' = DIVIDE([Total Discount], [Gross Merchandise Sales], 0)
+		formatString: 0.00%
+		displayFolder: Discounts
+		lineageTag: 18635b6f-f8e2-5155-b7aa-ba096aa870df
+
+	measure 'Discounted Orders' = CALCULATE(DISTINCTCOUNT(FactOrders[order_id]), FactOrders[order_status] = "Delivered", FactOrders[discount_amount] > 0)
+		formatString: #,0
+		displayFolder: Discounts
+		lineageTag: 8e843fbe-4680-507f-bdc3-71f0f9dae0e5
+
+	measure 'Average Discount per Order' = DIVIDE([Total Discount], [Discounted Orders], 0)
+		formatString: "₹"#,0.00
+		displayFolder: Discounts
+		lineageTag: 76dcea6b-e961-5941-b9af-ff2c215564e0
+
+	measure 'Average Delivery Time' = CALCULATE(AVERAGE(FactOrders[delivery_minutes]), FactOrders[order_status] = "Delivered")
+		formatString: 0.00
+		displayFolder: Delivery
+		lineageTag: 5797324a-5098-5321-990e-efea37db8e9b
+
+	measure 'On-Time Orders' = CALCULATE(DISTINCTCOUNT(FactOrders[order_id]), FactOrders[order_status] = "Delivered", FactOrders[delivery_status] = "On Time")
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: 177e2a65-120f-5504-8d11-7566de59a800
+
+	measure 'On-Time Delivery Rate' = DIVIDE([On-Time Orders], [Delivered Orders], 0)
+		formatString: 0.00%
+		displayFolder: Delivery
+		lineageTag: 66d260f3-1082-5797-9af6-949f1235b491
+
+	measure 'Delayed Orders' = CALCULATE(DISTINCTCOUNT(FactOrders[order_id]), FactOrders[order_status] = "Delivered", FactOrders[delivery_status] = "Delayed")
+		formatString: #,0
+		displayFolder: Delivery
+		lineageTag: 43684c8f-c5ae-5b7d-82b4-2d343ef03ad9
+
+	measure 'Average Delay Minutes' = CALCULATE(AVERAGE(FactOrders[delay_minutes]), FactOrders[order_status] = "Delivered")
+		formatString: 0.00
+		displayFolder: Delivery
+		lineageTag: 2cb476ed-bcd3-5a56-899a-cdbbec846b85
+
+	measure 'Active Customers' = CALCULATE(DISTINCTCOUNT(FactOrders[customer_id]), FactOrders[order_status] = "Delivered")
+		formatString: #,0
+		displayFolder: Customer
+		lineageTag: 2a0c2eb9-85d7-5b29-9e26-9845b979f85d
+
+	measure 'Repeat Customers' = COUNTROWS(FILTER(VALUES(DimCustomers[customer_id]), CALCULATE(DISTINCTCOUNT(FactOrders[order_id]), FactOrders[order_status] = "Delivered") > 1))
+		formatString: #,0
+		displayFolder: Customer
+		lineageTag: cc1e3c17-af38-5216-a254-c7723f164b3f
+
+	measure 'Repeat Customer Rate' = DIVIDE([Repeat Customers], [Active Customers], 0)
+		formatString: 0.00%
+		displayFolder: Customer
+		lineageTag: 269193b7-8cff-5ecf-8d36-017f4cf9b549
+
+	measure 'New Customers' = CALCULATE(DISTINCTCOUNT(DimCustomers[customer_id]), DimCustomers[customer_segment] = "New")
+		formatString: #,0
+		displayFolder: Customer
+		lineageTag: 8d5569df-3d93-59a7-b1e8-44e397a715ac
+
+	measure 'Average Orders per Customer' = DIVIDE([Delivered Orders], [Active Customers], 0)
+		formatString: 0.00
+		displayFolder: Customer
+		lineageTag: 9bd7c9cb-c72a-546d-a660-b3faf1e10317
+
+	measure 'Previous Month Revenue' = CALCULATE([Total Revenue], DATEADD(DimDate[Date], -1, MONTH))
+		formatString: "₹"#,0.00
+		displayFolder: Growth
+		lineageTag: 4925be0e-66d6-5148-b489-03b2518ba658
+
+	measure 'Revenue Growth %' = DIVIDE([Total Revenue] - [Previous Month Revenue], [Previous Month Revenue], BLANK())
+		formatString: 0.00%
+		displayFolder: Growth
+		lineageTag: 6f9414ad-37d6-5f07-9323-8671ce9c6836
+
+	measure 'Revenue per Customer' = DIVIDE([Total Revenue], [Active Customers], 0)
+		formatString: "₹"#,0.00
+		displayFolder: Customer
+		lineageTag: 8cf21106-effc-547d-a960-5edee8ef059d
+
+	measure 'Revenue by Customer Segment' = [Total Revenue]
+		formatString: "₹"#,0.00
+		displayFolder: Customer
+		lineageTag: 0ba27c7e-d9c8-5707-9a8e-db9342f609f7
+
+	column Value
+		isHidden
+		summarizeBy: none
+		sourceColumn: [Value]
+
+	partition _Measures = calculated
+		mode: import
+		source = { BLANK() }

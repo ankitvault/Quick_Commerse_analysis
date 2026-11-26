@@ -1,0 +1,28 @@
+metric_name,metric_value
+Total Revenue,6310964.95
+Total Orders,50000.0
+Delivered Orders,45243.0
+Cancelled Orders,4757.0
+Returned Orders,0.0
+Total Customers,12265.0
+Active Delivered Customers,12143.0
+Repeat Customers,10993.0
+Repeat Customer Rate %,90.53
+New Segment Customers,3141.0
+Average Order Value,139.49
+Total Quantity Sold,72744.0
+Total Profit,1278511.95
+Total Cost,5032453.0
+Profit Margin %,20.26
+Average Profit per Order,28.26
+Total Discount,397081.05
+Discount Percentage %,5.92
+Discounted Delivered Orders,24247.0
+Average Discount per Discounted Order,16.38
+Average Delivery Time (min),15.8
+On-Time Orders,20635.0
+Delayed Orders,24608.0
+On-Time Delivery Rate %,45.61
+Average Delay Minutes,1.85
+Average Orders per Active Customer,3.73
+Revenue per Active Customer,519.72

@@ -1,0 +1,35 @@
+relationship 670ca212-8c30-56a3-862e-52b5d81cba05
+	fromColumn: FactOrders.customer_id
+	toColumn: DimCustomers.customer_id
+
+relationship b2952e59-bb00-5607-a788-fc1fd0d88b57
+	fromColumn: FactOrderItems.customer_id
+	toColumn: DimCustomers.customer_id
+
+relationship 72f652da-8958-5510-a1c6-a81a58dfb800
+	fromColumn: FactOrderItems.product_id
+	toColumn: DimProducts.product_id
+
+relationship 106aad6b-868e-5b15-b07e-742f20ab86fc
+	fromColumn: FactOrders.discount_id
+	toColumn: DimDiscounts.discount_id
+
+relationship c076e4ec-d2cb-5a0d-ba32-d265b07af87e
+	fromColumn: FactOrderItems.discount_id
+	toColumn: DimDiscounts.discount_id
+
+relationship 989b6e0d-f2c1-5b3d-9fee-2a3eff888aa8
+	fromColumn: FactOrders.order_date
+	toColumn: DimDate.Date
+
+relationship 8ae3e08e-b8c5-5d8d-9f62-ab14e63376b1
+	fromColumn: FactOrderItems.order_date
+	toColumn: DimDate.Date
+
+relationship a96b4683-19a9-579b-a8b6-f6b5fe22e484
+	fromColumn: FactOrders.city
+	toColumn: DimCity.city
+
+relationship b096c77a-14a7-54e4-9066-660dbfb44f0d
+	fromColumn: FactOrderItems.city
+	toColumn: DimCity.city

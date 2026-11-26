@@ -1,0 +1,36 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Python virtual environments & bytecode
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Large generated, raw & exported CSV datasets (reproducible via python pipeline)
+data/raw/*.csv
+data/processed/*.csv
+data/exports/order_features.csv
+data/exports/item_features.csv
+data/exports/customer_features.csv
+
+# Database backups & local SQL files
+*.bak
+*.mdf
+*.ldf
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.log
+.vscode/

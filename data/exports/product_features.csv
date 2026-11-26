@@ -1,0 +1,51 @@
+product_id,product_name,brand,category,sub_category,mrp,unit_cost_price,unit_selling_price,list_profit_margin_pct,delivered_orders,delivered_units_sold,delivered_gross_sales,delivered_discount_amount,delivered_net_sales,delivered_cost_amount,delivered_profit,realized_profit_margin_pct,total_wastage_units
+PRD-304,Britannia Good Day Cashew Cookies 200g,Britannia,Snacks & Munchies,Biscuits & Cookies,50.0,33.0,46.0,28.26,1001,1927,88642.0,5395.56,83246.44,63591.0,19655.44,23.61,61
+PRD-306,Too Yumm! Multigrain Chips 45g,Too Yumm!,Snacks & Munchies,Healthy Snacks,30.0,18.0,28.0,35.71,636,1257,35196.0,1987.16,33208.84,22626.0,10582.84,31.87,50
+PRD-202,Shimla Apple 4 pcs,Fresho,Fruits & Vegetables,Fresh Fruits,160.0,95.0,145.0,34.48,872,1167,169215.0,9669.92,159545.08,110865.0,48680.08,30.51,967
+PRD-105,Eggoz Farm Fresh White Eggs 12 pcs,Eggoz,"Dairy, Bread & Eggs",Eggs,115.0,78.0,105.0,25.71,1156,1573,165165.0,9845.79,155319.21,122694.0,32625.21,21.01,706
+PRD-502,Daawat Rozana Basmati Rice 5kg,Daawat,"Atta, Rice & Dal",Rice,440.0,320.0,395.0,18.99,629,855,337725.0,22219.56,315505.44,273600.0,41905.44,13.28,33
+PRD-601,Maggi 2-Minute Masala Noodles 280g,Maggi,Instant & Frozen Food,Noodles & Pasta,60.0,44.0,58.0,24.14,1540,2935,170230.0,10024.84,160205.16,129140.0,31065.16,19.39,935
+PRD-805,Harpic Disinfectant Toilet Cleaner 1L,Harpic,Household Essentials,Cleaners,215.0,142.0,192.0,26.04,588,795,152640.0,9895.72,142744.28,112890.0,29854.28,20.91,45
+PRD-307,Sunfeast Dark Fantasy Choco Fills 300g,Sunfeast,Snacks & Munchies,Biscuits & Cookies,150.0,96.0,135.0,28.89,706,927,125145.0,6779.52,118365.48,88992.0,29373.48,24.82,53
+PRD-207,Hass Avocado Imported 1 pc,Fresho,Fruits & Vegetables,Exotic Fruits,140.0,82.0,125.0,34.4,532,705,88125.0,5327.52,82797.48,57810.0,24987.48,30.18,640
+PRD-801,Dove Cream Beauty Bathing Bar 3x100g,Dove,Personal Care,Bath & Body,210.0,138.0,185.0,25.41,599,798,147630.0,9182.74,138447.26,110124.0,28323.26,20.46,30
+PRD-401,Coca-Cola Soft Drink 750ml,Coca-Cola,Cold Drinks & Juices,Soft Drinks,45.0,31.0,42.0,26.19,1302,2491,104622.0,5400.48,99221.52,77221.0,22000.52,22.17,79
+PRD-102,Mother Dairy Full Cream Milk 1L,Mother Dairy,"Dairy, Bread & Eggs",Milk,68.0,54.0,66.0,18.18,1689,2324,153384.0,8143.98,145240.02,125496.0,19744.02,13.59,1036
+PRD-505,Tata Salt Iodized 1kg,Tata,"Atta, Rice & Dal",Salt & Sugar,28.0,20.0,26.0,23.08,744,1412,36712.0,2224.04,34487.96,28240.0,6247.96,18.12,44
+PRD-108,Amul Cheese Slices 200g,Amul,"Dairy, Bread & Eggs",Butter & Cheese,145.0,108.0,138.0,21.74,869,1165,160770.0,9004.72,151765.28,125820.0,25945.28,17.1,558
+PRD-808,Dolo 650mg Strip of 15 Tablets,Micro Labs,Pharma & Wellness,Pain Relief,34.0,21.0,32.0,34.38,452,836,26752.0,1403.2,25348.8,17556.0,7792.8,30.74,27
+PRD-302,Haldiram's Aloo Bhujia 200g,Haldiram's,Snacks & Munchies,Bhujia & Mixtures,65.0,44.0,60.0,26.67,973,1290,77400.0,4327.8,73072.2,56760.0,16312.2,22.32,62
+PRD-107,Amul Malai Paneer 200g,Amul,"Dairy, Bread & Eggs",Paneer & Tofu,95.0,70.0,90.0,22.22,1092,1495,134550.0,7496.19,127053.81,104650.0,22403.81,17.63,646
+PRD-205,Hybrid Tomato 500g,Fresho,Fruits & Vegetables,Fresh Vegetables,32.0,16.0,28.0,42.86,1370,2611,73108.0,4184.32,68923.68,41776.0,27147.68,39.39,1643
+PRD-101,Amul Taaza Toned Milk 1L,Amul,"Dairy, Bread & Eggs",Milk,74.0,58.0,72.0,19.44,2017,2708,194976.0,10491.87,184484.13,157064.0,27420.13,14.86,1222
+PRD-305,Cadbury Dairy Milk Silk Roast Almond 143g,Cadbury,Snacks & Munchies,Chocolates,195.0,132.0,180.0,26.67,887,1199,215820.0,13132.72,202687.28,158268.0,44419.28,21.92,77
+PRD-703,Bournvita Health Drink 500g,Cadbury,"Tea, Coffee & Health Drinks",Health Drinks,245.0,178.0,225.0,20.89,554,728,163800.0,9277.79,154522.21,129584.0,24938.21,16.14,35
+PRD-403,Real Fruit Power Mixed Fruit Juice 1L,Real,Cold Drinks & Juices,Fruit Juices,130.0,85.0,118.0,27.97,789,1057,124726.0,6820.4,117905.6,89845.0,28060.6,23.8,39
+PRD-104,Britannia Brown Bread 400g,Britannia,"Dairy, Bread & Eggs",Bread & Pav,55.0,38.0,52.0,26.92,1528,2894,150488.0,8388.16,142099.84,109972.0,32127.84,22.61,988
+PRD-503,Tata Sampann Unpolished Toor Dal 1kg,Tata Sampann,"Atta, Rice & Dal",Dal & Pulses,210.0,155.0,192.0,19.27,756,994,190848.0,12191.47,178656.53,154070.0,24586.53,13.76,47
+PRD-806,Lizol Disinfectant Surface Cleaner 2L,Lizol,Household Essentials,Cleaners,395.0,275.0,355.0,22.54,459,609,216195.0,15074.45,201120.55,167475.0,33645.55,16.73,23
+PRD-208,Baby Spinach Cleaned 250g,Fresho,Fruits & Vegetables,Leafy Vegetables,45.0,22.0,38.0,42.11,720,1398,53124.0,3325.76,49798.24,30756.0,19042.24,38.24,913
+PRD-802,Colgate Strong Teeth Toothpaste 200g,Colgate,Personal Care,Oral Care,135.0,86.0,118.0,27.12,661,884,104312.0,5984.81,98327.19,76024.0,22303.19,22.68,48
+PRD-602,McCain French Fries 420g,McCain,Instant & Frozen Food,Frozen Snacks,135.0,88.0,122.0,27.87,769,1022,124684.0,7933.09,116750.91,89936.0,26814.91,22.97,472
+PRD-406,Sprite Lime Flavoured Soft Drink 750ml,Sprite,Cold Drinks & Juices,Soft Drinks,45.0,31.0,42.0,26.19,915,1776,74592.0,4492.02,70099.98,55056.0,15043.98,21.46,59
+PRD-604,Knorr Classic Thick Tomato Soup 53g,Knorr,Instant & Frozen Food,Soups,65.0,42.0,60.0,30.0,545,726,43560.0,2537.4,41022.6,30492.0,10530.6,25.67,300
+PRD-701,Tata Tea Gold 500g,Tata Tea,"Tea, Coffee & Health Drinks",Tea,275.0,205.0,250.0,18.0,660,897,224250.0,12417.54,211832.46,183885.0,27947.46,13.19,46
+PRD-504,Fortune Sunlite Refined Sunflower Oil 1L,Fortune,"Atta, Rice & Dal",Edible Oils,155.0,122.0,142.0,14.08,724,960,136320.0,6781.34,129538.66,117120.0,12418.66,9.59,52
+PRD-809,Electral ORS Powder 21.8g,FDC,Pharma & Wellness,Digestive & Hydration,22.0,14.0,21.0,33.33,369,722,15162.0,798.0,14364.0,10108.0,4256.0,29.63,21
+PRD-303,Doritos Nacho Cheese 60g,Doritos,Snacks & Munchies,Nachos,35.0,22.0,33.0,33.33,819,1548,51084.0,2924.13,48159.87,34056.0,14103.87,29.29,48
+PRD-203,Onion 1 kg,Fresho,Fruits & Vegetables,Fresh Vegetables,45.0,24.0,38.0,36.84,1470,2805,106590.0,6195.14,100394.86,67320.0,33074.86,32.94,1776
+PRD-106,Epigamia Greek Yogurt Strawberry 90g,Epigamia,"Dairy, Bread & Eggs",Curd & Yogurt,60.0,36.0,55.0,34.55,709,1330,73150.0,4475.5,68674.5,47880.0,20794.5,30.28,452
+PRD-402,Red Bull Energy Drink 250ml,Red Bull,Cold Drinks & Juices,Energy Drinks,125.0,84.0,120.0,30.0,658,890,106800.0,5989.26,100810.74,74760.0,26050.74,25.84,39
+PRD-404,Paper Boat Aamras 200ml,Paper Boat,Cold Drinks & Juices,Fruit Drinks,35.0,22.0,32.0,31.25,738,1396,44672.0,2632.96,42039.04,30712.0,11327.04,26.94,44
+PRD-702,Nescafe Classic Instant Coffee 100g,Nescafe,"Tea, Coffee & Health Drinks",Coffee,340.0,245.0,310.0,20.97,653,886,274660.0,19495.86,255164.14,217070.0,38094.14,14.93,45
+PRD-206,Fresh Coriander Leaves 100g,Fresho,Fruits & Vegetables,Herbs & Seasoning,20.0,8.0,16.0,50.0,938,1814,29024.0,1764.8,27259.2,14512.0,12747.2,46.76,1160
+PRD-204,Potato 1 kg,Fresho,Fruits & Vegetables,Fresh Vegetables,40.0,21.0,35.0,40.0,1374,2593,90755.0,5082.7,85672.3,54453.0,31219.3,36.44,1635
+PRD-103,Amul Butter Pasteurised 500g,Amul,"Dairy, Bread & Eggs",Butter & Cheese,285.0,225.0,275.0,18.18,923,1247,342925.0,18735.56,324189.44,280575.0,43614.44,13.45,543
+PRD-301,Lay's India's Magic Masala 50g,Lay's,Snacks & Munchies,Chips & Crisps,20.0,13.0,20.0,35.0,1518,2979,59580.0,3125.4,56454.6,38727.0,17727.6,31.4,95
+PRD-807,Dettol Antiseptic Liquid 550ml,Dettol,Pharma & Wellness,First Aid,240.0,165.0,222.0,25.68,560,754,167388.0,10304.29,157083.71,124410.0,32673.71,20.8,28
+PRD-201,Fresh Banana Robusta 6 pcs,Fresho,Fruits & Vegetables,Fresh Fruits,48.0,26.0,42.0,38.1,1709,3242,136164.0,7259.88,128904.12,84292.0,44612.12,34.61,2069
+PRD-405,Bisleri Mineral Water 1L,Bisleri,Cold Drinks & Juices,Water & Soda,20.0,11.0,20.0,45.0,1147,2200,44000.0,2543.4,41456.6,24200.0,17256.6,41.63,62
+PRD-803,Nivea Soft Light Moisturizer 200ml,Nivea,Personal Care,Skin Care,320.0,210.0,275.0,23.64,468,612,168300.0,8942.3,159357.7,128520.0,30837.7,19.35,30
+PRD-603,ID Idli & Dosa Batter 1kg,iD Fresh,Instant & Frozen Food,Batter & Mixes,95.0,62.0,88.0,29.55,975,1345,118360.0,6241.65,112118.35,83390.0,28728.35,25.62,639
+PRD-804,Surf Excel Matic Liquid Front Load 2L,Surf Excel,Household Essentials,Detergents,445.0,315.0,399.0,21.05,653,864,344736.0,24005.27,320730.73,272160.0,48570.73,15.14,48
+PRD-501,Aashirvaad Shudh Chakki Atta 5kg,Aashirvaad,"Atta, Rice & Dal",Atta & Flour,265.0,205.0,245.0,16.33,828,1102,269990.0,15203.07,254786.93,225910.0,28876.93,11.33,62

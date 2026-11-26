@@ -1,0 +1,31 @@
+layer,check_name,status,detail
+Processed CSV,row_count_customers,PASS,"actual=12,265, expected=12,265"
+Processed CSV,row_count_products,PASS,"actual=50, expected=50"
+Processed CSV,row_count_discounts,PASS,"actual=6, expected=6"
+Processed CSV,row_count_orders,PASS,"actual=50,000, expected=50,000"
+Processed CSV,row_count_order_items,PASS,"actual=50,000, expected=50,000"
+Processed CSV,row_count_payments,PASS,"actual=50,000, expected=50,000"
+Processed CSV,row_count_deliveries,PASS,"actual=50,000, expected=50,000"
+Processed CSV,pk_unique_customers,PASS,unique customer_id
+Processed CSV,pk_unique_products,PASS,unique product_id
+Processed CSV,pk_unique_discounts,PASS,unique discount_id
+Processed CSV,pk_unique_orders,PASS,unique order_id
+Processed CSV,pk_unique_order_items,PASS,unique order_item_id
+Processed CSV,pk_unique_payments,PASS,1:1 payment per order
+Processed CSV,pk_unique_deliveries,PASS,1:1 delivery per order
+Processed CSV,fk_orders_customers,PASS,all customers valid
+Processed CSV,fk_orders_discounts,PASS,all discounts valid
+Processed CSV,fk_items_orders,PASS,every order has >=1 item
+Processed CSV,fk_items_products,PASS,all products valid
+Processed CSV,valid_qty_prices,PASS,positive qty/prices
+Processed CSV,reconcile_gross,PASS,orders.gross == sum(items.gross)
+Processed CSV,reconcile_discount,PASS,orders.discount == sum(items.discount)
+Processed CSV,reconcile_net_sales,PASS,orders.net == sum(items.net)
+Processed CSV,reconcile_payments,PASS,orders.total == payments.amount
+CSV vs SQL,reconcile_delivered_revenue,PASS,"python=6,310,964.95, sql=6,310,964.95, diff=0.0"
+CSV vs SQL,reconcile_delivered_profit,PASS,"python=1,278,511.95, sql=1,278,511.95, diff=0.0"
+CSV vs SQL,reconcile_delivered_cost,PASS,"python=5,032,453.0, sql=5,032,453.0, diff=0.0"
+CSV vs SQL,reconcile_delivered_discount,PASS,"python=397,081.05, sql=397,081.05, diff=0.0"
+CSV vs SQL,reconcile_delivered_orders,PASS,"python=45,243, sql=45,243, diff=0"
+CSV vs SQL,reconcile_cancelled_orders,PASS,"python=4,757, sql=4,757, diff=0"
+CSV vs SQL,reconcile_delivered_units,PASS,"python=72,744, sql=72,744, diff=0"

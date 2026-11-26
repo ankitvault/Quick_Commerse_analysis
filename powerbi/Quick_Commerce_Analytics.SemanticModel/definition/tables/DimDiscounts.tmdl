@@ -1,0 +1,53 @@
+table DimDiscounts
+	lineageTag: 17bda657-7810-51df-bb74-f2aa9d586828
+
+	column discount_id
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: discount_id
+	column coupon_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: coupon_code
+	column discount_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: discount_type
+	column discount_value
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: none
+		sourceColumn: discount_value
+	column campaign_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: campaign_name
+	column start_date
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: start_date
+	column end_date
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: end_date
+	partition DimDiscounts = m
+		mode: import
+		source =
+			let
+			    Source = Sql.Database("localhost", "QuickCommerceDB"),
+			    dbo_discounts = Source{[Schema="dbo", Item="discounts"]}[Data],
+			    TypedTable = Table.TransformColumnTypes(dbo_discounts, {
+			        {"discount_id", type text},
+			        {"coupon_code", type text},
+			        {"discount_type", type text},
+			        {"discount_value", type number},
+			        {"campaign_name", type text},
+			        {"start_date", type date},
+			        {"end_date", type date}
+			    }),
+			    Deduplicated = Table.Distinct(TypedTable, {"discount_id"})
+			in
+			    Deduplicated

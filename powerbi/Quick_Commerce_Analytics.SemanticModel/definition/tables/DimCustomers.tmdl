@@ -1,0 +1,36 @@
+table DimCustomers
+	lineageTag: 269d6cc5-8bef-598d-ae7b-093ed8f0c90b
+
+	column customer_id
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: customer_id
+	column customer_segment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: customer_segment
+	column primary_city
+		dataType: string
+		summarizeBy: none
+		sourceColumn: primary_city
+	column first_order_date
+		dataType: dateTime
+		formatString: Short Date
+		summarizeBy: none
+		sourceColumn: first_order_date
+	partition DimCustomers = m
+		mode: import
+		source =
+			let
+			    Source = Sql.Database("localhost", "QuickCommerceDB"),
+			    dbo_customers = Source{[Schema="dbo", Item="customers"]}[Data],
+			    TypedTable = Table.TransformColumnTypes(dbo_customers, {
+			        {"customer_id", type text},
+			        {"customer_segment", type text},
+			        {"primary_city", type text},
+			        {"first_order_date", type date}
+			    }),
+			    Deduplicated = Table.Distinct(TypedTable, {"customer_id"})
+			in
+			    Deduplicated

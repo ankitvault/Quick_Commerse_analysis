@@ -1,0 +1,58 @@
+table DimProducts
+	lineageTag: afef47fa-023b-5b4f-ad64-e57340b704d7
+
+	column product_id
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: product_id
+	column product_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product_name
+	column brand
+		dataType: string
+		summarizeBy: none
+		sourceColumn: brand
+	column category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: category
+	column sub_category
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sub_category
+	column mrp
+		dataType: decimal
+		formatString: "₹"#,0.00
+		summarizeBy: none
+		sourceColumn: mrp
+	column unit_cost_price
+		dataType: decimal
+		formatString: "₹"#,0.00
+		summarizeBy: none
+		sourceColumn: unit_cost_price
+	column unit_selling_price
+		dataType: decimal
+		formatString: "₹"#,0.00
+		summarizeBy: none
+		sourceColumn: unit_selling_price
+	partition DimProducts = m
+		mode: import
+		source =
+			let
+			    Source = Sql.Database("localhost", "QuickCommerceDB"),
+			    dbo_products = Source{[Schema="dbo", Item="products"]}[Data],
+			    TypedTable = Table.TransformColumnTypes(dbo_products, {
+			        {"product_id", type text},
+			        {"product_name", type text},
+			        {"brand", type text},
+			        {"category", type text},
+			        {"sub_category", type text},
+			        {"mrp", Currency.Type},
+			        {"unit_cost_price", Currency.Type},
+			        {"unit_selling_price", Currency.Type}
+			    }),
+			    Deduplicated = Table.Distinct(TypedTable, {"product_id"})
+			in
+			    Deduplicated

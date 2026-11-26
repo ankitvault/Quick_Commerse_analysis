@@ -1,0 +1,19 @@
+table DimCity
+	lineageTag: cc7619c3-7d14-579b-b398-2797813073a0
+
+	column city
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: city
+	partition DimCity = m
+		mode: import
+		source =
+			let
+			    Source = Sql.Database("localhost", "QuickCommerceDB"),
+			    dbo_orders = Source{[Schema="dbo", Item="orders"]}[Data],
+			    CityOnly = Table.SelectColumns(dbo_orders, {"city"}),
+			    TypedCity = Table.TransformColumnTypes(CityOnly, {{"city", type text}}),
+			    DistinctCities = Table.Distinct(TypedCity, {"city"})
+			in
+			    DistinctCities

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Quick_Commerce_Analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4a1da858-2216-5f2c-b8a2-b5cd57268ec4"
+  }
+}

@@ -1,0 +1,134 @@
+table FactOrderItems
+	lineageTag: 54c9b587-a4ff-5dc1-b278-816630913076
+
+	column order_item_id
+		dataType: string
+		isKey
+		summarizeBy: none
+		sourceColumn: order_item_id
+	column order_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: order_id
+	column customer_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: customer_id
+	column product_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: product_id
+	column discount_id
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: discount_id
+	column order_date
+		dataType: dateTime
+		formatString: Short Date
+		isHidden
+		summarizeBy: none
+		sourceColumn: order_date
+	column order_status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_status
+	column city
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: city
+	column quantity
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: quantity
+	column unit_price
+		dataType: decimal
+		formatString: "₹"#,0.00
+		summarizeBy: none
+		sourceColumn: unit_price
+	column unit_cost
+		dataType: decimal
+		formatString: "₹"#,0.00
+		summarizeBy: none
+		sourceColumn: unit_cost
+	column gross_sales
+		dataType: decimal
+		formatString: "₹"#,0.00
+		summarizeBy: none
+		sourceColumn: gross_sales
+	column discount_allocated
+		dataType: decimal
+		formatString: "₹"#,0.00
+		summarizeBy: none
+		sourceColumn: discount_allocated
+	column net_sales
+		dataType: decimal
+		formatString: "₹"#,0.00
+		summarizeBy: none
+		sourceColumn: net_sales
+	column cost_amount
+		dataType: decimal
+		formatString: "₹"#,0.00
+		summarizeBy: none
+		sourceColumn: cost_amount
+	column profit
+		dataType: decimal
+		formatString: "₹"#,0.00
+		summarizeBy: none
+		sourceColumn: profit
+	column inventory_stock
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: inventory_stock
+	column wastage_quantity
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: wastage_quantity
+	column profit_margin_pct
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: profit_margin_pct
+	column item_discount_pct
+		dataType: double
+		formatString: 0.00
+		summarizeBy: none
+		sourceColumn: item_discount_pct
+	partition FactOrderItems = m
+		mode: import
+		source =
+			let
+			    Source = Sql.Database("localhost", "QuickCommerceDB"),
+			    dbo_vw_FactOrderItems = Source{[Schema="dbo", Item="vw_FactOrderItems"]}[Data],
+			    RemovedRedundant = Table.RemoveColumns(dbo_vw_FactOrderItems, {"product_name", "brand", "category", "sub_category"}),
+			    TypedTable = Table.TransformColumnTypes(RemovedRedundant, {
+			        {"order_item_id", type text},
+			        {"order_id", type text},
+			        {"customer_id", type text},
+			        {"product_id", type text},
+			        {"discount_id", type text},
+			        {"order_date", type date},
+			        {"order_status", type text},
+			        {"city", type text},
+			        {"quantity", Int64.Type},
+			        {"unit_price", Currency.Type},
+			        {"unit_cost", Currency.Type},
+			        {"gross_sales", Currency.Type},
+			        {"discount_allocated", Currency.Type},
+			        {"net_sales", Currency.Type},
+			        {"cost_amount", Currency.Type},
+			        {"profit", Currency.Type},
+			        {"inventory_stock", Int64.Type},
+			        {"wastage_quantity", Int64.Type},
+			        {"profit_margin_pct", type number},
+			        {"item_discount_pct", type number}
+			    })
+			in
+			    TypedTable
